@@ -3,7 +3,7 @@
 # Europe/Warsaw DST handling (see AGENTS.md; without it the clock falls back to
 # a built-in fixed rule, so this stays a correctness nicety, not a hard
 # requirement) and a writable path for its SQLite database.
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 
 RUN apk add --no-cache curl xz ca-certificates
 
@@ -35,7 +35,7 @@ COPY src ./src
 COPY tools ./tools
 RUN mkdir -p /root/.cache/zig/tmp && /opt/zig/zig build -Dtarget=x86_64-linux-musl -Doptimize=ReleaseSafe
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates tzdata \
     && addgroup -S szklana-pogoda \
     && adduser -S -G szklana-pogoda -H -D szklana-pogoda \
